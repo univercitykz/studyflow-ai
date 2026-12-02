@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_home">StudyFlow AI — Басты бет</title>
+  <meta name="description" data-i18n-attr="content:desc_home" content="StudyFlow AI — студенттердің уақытын басқару және оқу өнімділігін арттыру веб-сервисі.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+  <!-- Google Fonts: Inter (қазақ әріптерін толық қолдайды) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Тақырыпты (күндізгі/түнгі) бет салынбай тұрып қоямыз — жыпылықтамау үшін -->
+  <script>try{var th=localStorage.getItem("sf_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=th;}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></a>
+      <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" data-i18n-attr="aria-label:nav_open" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Негізгі навигация" data-i18n-attr="aria-label:nav_aria">
+        <a href="index.html" class="active" aria-current="page" data-i18n="nav_home">Басты бет</a>
+        <a href="planner.html" data-i18n="nav_planner">Планер</a>
+        <a href="analytics.html" data-i18n="nav_analytics">Талдау</a>
+        <a href="assistant.html" data-i18n="nav_assistant">AI-кеңесші</a>
+        <a href="about.html" data-i18n="nav_about">Біз туралы</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Тіл · Язык · Language">
+        <button type="button" data-lang="kk" lang="kk" title="Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" title="English">ENG</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Түнгі режим" title="Түнгі режим" data-i18n-attr="aria-label:theme_dark,title:theme_dark">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO БАННЕР ===== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge" data-i18n="home_badge">✨ Жасанды интеллект негізіндегі оқу көмекшісі</span>
+          <h1 data-i18n="home_h1">Уақытыңды <span class="grad-text">AI-мен</span> басқар</h1>
+          <p data-i18n="home_lead">StudyFlow AI — студенттерге оқу жоспарын құруға, уақыт бөлінісін талдауға және өнімді оқу әдеттерін қалыптастыруға көмектесетін веб-сервис. Пәндер мен дедлайндарды енгіз — AI апталық кесте мен басымдықтарды ұсынады.</p>
+          <a href="planner.html" class="btn btn-primary btn-lg" data-i18n="home_cta">Бастау →</a>
+        </div>
+        <!-- Безендіру карточкасы (тек көрнекілік үшін) -->
+        <div class="card hero-visual" aria-hidden="true">
+          <div class="hv-head"><span data-i18n="hv_today">Бүгінгі жоспар</span><span class="tag tag-low">3 / 4</span></div>
+          <ul class="hv-list">
+            <li class="done" data-i18n="hv_1">Математика — 2 тарау</li>
+            <li class="done" data-i18n="hv_2">Ағылшын тілі — эссе</li>
+            <li class="done" data-i18n="hv_3">АКТ — зертханалық жұмыс</li>
+            <li data-i18n="hv_4">Тарих — қайталау</li>
+          </ul>
+          <div class="hv-timer"><span>⏱ Pomodoro</span><b>25:00</b></div>
+          <div class="hv-bar"><span style="width:75%"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== БІЗ НЕ ҰСЫНАМЫЗ ===== -->
+    <section class="section">
+      <div class="container text-center">
+        <h2 class="section-title" data-i18n="feat_title">Біз не ұсынамыз</h2>
+        <p class="section-sub" data-i18n="feat_sub">Оқу уақытын жоспарлау, талдау және AI-кеңес — бір сервисте.</p>
+      </div>
+      <div class="container grid-3">
+        <article class="card card-hover feature-card">
+          <div class="feature-icon">📅</div>
+          <h3 data-i18n="f1_h">Планер</h3>
+          <p data-i18n="f1_p">Пәндер мен дедлайндарды енгізіп, AI арқылы апталық кесте құр. To-do тізімі мен Pomodoro таймері бір жерде.</p>
+          <a href="planner.html" class="link-arrow" data-i18n="f1_a">Планерді ашу <span>→</span></a>
+        </article>
+        <article class="card card-hover feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 data-i18n="f2_h">Талдау</h3>
+          <p data-i18n="f2_p">Өз күніңді енгіз де, StudyFlow жоспарымен 4 аптадан кейінгі болжамды балың мен GPA-ңды көр. Күнделік белгілері нақты прогресті көрсетеді.</p>
+          <a href="analytics.html" class="link-arrow" data-i18n="f2_a">Болжамымды көру <span>→</span></a>
+        </article>
+        <article class="card card-hover feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3 data-i18n="f3_h">AI-кеңесші</h3>
+          <p data-i18n="f3_p">Емтиханға дайындық, мотивация, ұйқы режимі туралы сұрағыңа қазақ тілінде жауап ал.</p>
+          <a href="assistant.html" class="link-arrow" data-i18n="f3_a">Сұрақ қою <span>→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== AI ИЛЛЮСТРАЦИЯЛАР ГАЛЕРЕЯСЫ ===== -->
+    <section class="section section-alt">
+      <div class="container text-center">
+        <h2 class="section-title" data-i18n="gal_title">AI иллюстрациялар галереясы</h2>
+        <p class="section-sub" data-i18n="gal_sub">Жасанды интеллект генерациялаған суреттер уақыт басқарудың негізгі әдістерін көрнекі түсіндіреді.</p>
+      </div>
+      <div class="container grid-3">
+        <!-- Сурет табылмаса, data-fallback арқылы placeholder көрсетіледі -->
+        <figure class="card card-hover gallery-item">
+          <div class="media-box gallery-media">
+            <img src="pomodoro.png" alt="Pomodoro әдісі туралы AI иллюстрация" data-i18n-attr="alt:g1_alt" loading="lazy" data-fallback>
+            <div class="img-placeholder" data-i18n="g1_ph"><span>🍅</span>Pomodoro әдісі<small>pomodoro.png</small></div>
+          </div>
+          <figcaption class="gallery-body">
+            <h3 data-i18n="g1_h">Pomodoro әдісі</h3>
+            <p data-i18n="g1_p">25 минут фокус пен 5 минут үзіліс — зейінді ұзақ сақтаудың қарапайым тәсілі.</p>
+          </figcaption>
+        </figure>
+        <figure class="card card-hover gallery-item">
+          <div class="media-box gallery-media">
+            <img src="eisenhower.png" alt="Эйзенхауэр матрицасы туралы AI иллюстрация" data-i18n-attr="alt:g2_alt" loading="lazy" data-fallback>
+            <div class="img-placeholder" data-i18n="g2_ph"><span>🧭</span>Эйзенхауэр матрицасы<small>eisenhower.png</small></div>
+          </div>
+          <figcaption class="gallery-body">
+            <h3 data-i18n="g2_h">Эйзенхауэр матрицасы</h3>
+            <p data-i18n="g2_p">Тапсырмаларды «маңызды» және «шұғыл» белгілері бойынша төрт топқа бөліп, басымдық анықтау.</p>
+          </figcaption>
+        </figure>
+        <figure class="card card-hover gallery-item">
+          <div class="media-box gallery-media">
+            <img src="sleep.png" alt="Ұйқы режимі туралы AI иллюстрация" data-i18n-attr="alt:g3_alt" loading="lazy" data-fallback>
+            <div class="img-placeholder" data-i18n="g3_ph"><span>🌙</span>Ұйқы режимі<small>sleep.png</small></div>
+          </div>
+          <figcaption class="gallery-body">
+            <h3 data-i18n="g3_h">Ұйқы режимі</h3>
+            <p data-i18n="g3_p">Тұрақты 7–9 сағаттық ұйқы есте сақтауды, зейінді және оқу нәтижесін жақсартады.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== БЕЙНЕ / AI-АВАТАР БЛОГЫ ===== -->
+    <section class="section">
+      <div class="container video-grid">
+        <div class="media-box video-wrap">
+          <video controls preload="metadata" playsinline poster="video-poster.jpg" data-fallback>
+            <source src="tips.mp4" type="video/mp4">
+            Браузеріңіз бейнені қолдамайды.
+          </video>
+          <div class="img-placeholder" data-i18n="vid_ph"><span>🎬</span>AI-аватар бейнесі<small>tips.mp4</small></div>
+        </div>
+        <div>
+          <h2 class="section-title" data-i18n="tips_title">Уақыт басқару бойынша 3 кеңес</h2>
+          <p class="section-sub" data-i18n="tips_sub">AI-аватар ұсынған қысқа бейнесабақтың негізгі ойлары:</p>
+          <ol class="tips-list">
+            <li><div data-i18n="tip1"><b>Күнді жоспардан баста.</b> Кешке ертеңгі үш басты тапсырманы жазып қой.</div></li>
+            <li><div data-i18n="tip2"><b>Үлкен тапсырманы бөл.</b> Әр бөлікті 25 минуттық Pomodoro циклінде орында.</div></li>
+            <li><div data-i18n="tip3"><b>Алаңдатқыштарды алып таста.</b> Оқу кезінде телефонды басқа бөлмеге қой.</div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></div>
+        <p data-i18n="footer_tagline">Студенттердің уақытын басқару және оқу өнімділігін арттыру веб-сервисі.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_authors">Авторлар</h4>
+        <p data-i18n="footer_names">Акбарова Алинур<br>Тұрмахан Балым</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_edu_h">Оқу орны</h4>
+        <p data-i18n="footer_edu">Пән: АКТ (ICT)<br>Нархоз университеті<br>Цифрлық технологиялар мектебі<br>Білім беру бағдарламасы: Менеджмент</p>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer_copy">© 2026 StudyFlow AI. Барлық құқықтар қорғалған.</div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

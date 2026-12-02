@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_planner">StudyFlow AI — Планер</title>
+  <meta name="description" data-i18n-attr="content:desc_planner" content="AI апталық оқу кестесі, to-do тізімі және Pomodoro таймері.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Тақырыпты (күндізгі/түнгі) бет салынбай тұрып қоямыз — жыпылықтамау үшін -->
+  <script>try{var th=localStorage.getItem("sf_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=th;}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="planner">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></a>
+      <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" data-i18n-attr="aria-label:nav_open" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Негізгі навигация" data-i18n-attr="aria-label:nav_aria">
+        <a href="index.html" data-i18n="nav_home">Басты бет</a>
+        <a href="planner.html" class="active" aria-current="page" data-i18n="nav_planner">Планер</a>
+        <a href="analytics.html" data-i18n="nav_analytics">Талдау</a>
+        <a href="assistant.html" data-i18n="nav_assistant">AI-кеңесші</a>
+        <a href="about.html" data-i18n="nav_about">Біз туралы</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Тіл · Язык · Language">
+        <button type="button" data-lang="kk" lang="kk" title="Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" title="English">ENG</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Түнгі режим" title="Түнгі режим" data-i18n-attr="aria-label:theme_dark,title:theme_dark">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-i18n="pl_h1">Ақылды <span class="grad-text">планер</span></h1>
+        <p data-i18n="pl_lead">Пәндерді, дедлайндарды және бос уақытыңды енгіз — AI апталық кесте мен басымдықтарды құрады. Тапсырмаларды to-do тізімінде бақыла, Pomodoro таймерімен фокусты сақта.</p>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container planner-layout">
+
+        <div class="stack">
+        <!-- ===== ПӘНДЕР ФОРМАСЫ ===== -->
+        <div class="card">
+          <h2 class="card-title" data-i18n="pl_form_h">📚 Пәндер мен дедлайндар</h2>
+          <form id="plan-form" class="form-grid" novalidate>
+            <div class="field full">
+              <label for="subject" data-i18n="pl_subject">Пән атауы</label>
+              <input id="subject" type="text" maxlength="60" placeholder="Мысалы: Математикалық талдау" data-i18n-attr="placeholder:pl_subject_ph" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="deadline" data-i18n="pl_deadline">Дедлайн күні</label>
+              <input id="deadline" type="date">
+            </div>
+            <div class="field">
+              <label for="difficulty"><span data-i18n="pl_diff">Қиындық деңгейі:</span> <b id="difficulty-value">3</b> / 5</label>
+              <input id="difficulty" type="range" min="1" max="5" step="1" value="3">
+            </div>
+            <div class="field full">
+              <label for="free-hours" data-i18n="pl_hours">Күніне бос сағат саны</label>
+              <input id="free-hours" type="number" min="1" max="16" step="0.5" value="4">
+            </div>
+            <div class="form-actions full">
+              <button type="submit" class="btn btn-outline" data-i18n="pl_add">+ Пәнді қосу</button>
+              <button type="button" id="ai-plan-btn" class="btn btn-primary">🤖 AI кесте құру</button>
+            </div>
+          </form>
+          <p id="plan-msg" class="form-msg" role="status" aria-live="polite"></p>
+
+          <h3 class="list-title" data-i18n="pl_added_h">Қосылған пәндер</h3>
+          <ul id="subject-list" class="subject-list"></ul>
+        </div>
+
+        <!-- ===== САБАҚ (ПАР) КЕСТЕСІ: AI оқуды тек бос уақытқа қояды ===== -->
+        <div class="card" id="classes-card">
+          <h2 class="card-title" data-i18n="cl_h">🎓 Сабақ кестесі</h2>
+          <p class="muted small cl-sub" data-i18n="cl_sub">Университеттегі сабақтарыңды енгіз — апталық кесте оқуды тек бос уақытқа қояды және нақты сағатын көрсетеді.</p>
+          <form id="class-form" class="class-form" novalidate>
+            <div class="field">
+              <label for="cl-day" data-i18n="cl_day">Күн</label>
+              <select id="cl-day"></select>
+            </div>
+            <div class="field">
+              <label for="cl-from" data-i18n="cl_from">Басталуы</label>
+              <input id="cl-from" type="time" value="09:00" step="300">
+            </div>
+            <div class="field">
+              <label for="cl-to" data-i18n="cl_to">Аяқталуы</label>
+              <input id="cl-to" type="time" value="10:50" step="300">
+            </div>
+            <div class="field cl-name">
+              <label for="cl-name" data-i18n="cl_name">Пән (міндетті емес)</label>
+              <input id="cl-name" type="text" maxlength="40" autocomplete="off" placeholder="Мысалы: Экономика" data-i18n-attr="placeholder:cl_name_ph">
+            </div>
+            <div class="field field-btn">
+              <button class="btn btn-outline" type="submit" data-i18n="cl_add">+ Сабақ қосу</button>
+            </div>
+          </form>
+          <p id="cl-msg" class="form-msg" role="status" aria-live="polite"></p>
+          <div class="study-window">
+            <span data-i18n="cl_window">Оқуға болатын уақыт:</span>
+            <input id="study-from" type="time" value="14:00" step="900" aria-label="Басталуы" data-i18n-attr="aria-label:cl_from">
+            <span aria-hidden="true">—</span>
+            <input id="study-to" type="time" value="22:00" step="900" aria-label="Аяқталуы" data-i18n-attr="aria-label:cl_to">
+          </div>
+          <div id="class-week" class="class-week"></div>
+        </div>
+        </div>
+
+        <div class="stack">
+          <!-- ===== POMODORO ТАЙМЕРІ ===== -->
+          <div class="card pomodoro" id="pomodoro">
+            <h2 class="card-title" data-i18n="pomo_h">⏱ Pomodoro таймері</h2>
+            <div class="timer-ring">
+              <svg viewBox="0 0 220 220" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#6C5CE7"/>
+                    <stop offset="100%" stop-color="#38BDF8"/>
+                  </linearGradient>
+                </defs>
+                <circle class="ring-bg" cx="110" cy="110" r="96" fill="none" stroke-width="12"/>
+                <circle id="ring-fg" class="ring-fg" cx="110" cy="110" r="96" fill="none" stroke-width="12"/>
+              </svg>
+              <div class="timer-text">
+                <span id="timer-time" class="timer-time" role="timer">25:00</span>
+                <span id="timer-mode" class="timer-mode">Фокус уақыты</span>
+              </div>
+            </div>
+            <div class="field pomo-task-field">
+              <label for="pomo-task" data-i18n="pomo_task">Қай тапсырманың үстінде отырсың?</label>
+              <select id="pomo-task"></select>
+            </div>
+            <div class="timer-controls">
+              <button id="pomo-start" class="btn btn-primary" type="button">▶ Старт</button>
+              <button id="pomo-pause" class="btn btn-outline" type="button" disabled data-i18n="pomo_pause">❚❚ Пауза</button>
+              <button id="pomo-reset" class="btn btn-outline" type="button" data-i18n="pomo_reset">↺ Қайта бастау</button>
+            </div>
+            <button id="focus-open" class="btn btn-primary btn-focus" type="button" data-i18n="fm_open">⛶ Фокус режимі</button>
+            <p class="timer-info"><span data-i18n="pomo_info">25 мин фокус → 5 мин үзіліс · Бүгін аяқталған циклдер:</span> <b id="pomo-count">0</b></p>
+          </div>
+
+          <!-- ===== TO-DO ТІЗІМІ ===== -->
+          <div class="card">
+            <h2 class="card-title" data-i18n="todo_h">✅ Тапсырмалар тізімі</h2>
+            <form id="todo-form" class="todo-form" novalidate>
+              <input id="todo-input" type="text" maxlength="120" placeholder="Жаңа тапсырма..." aria-label="Жаңа тапсырма" data-i18n-attr="placeholder:todo_ph,aria-label:todo_ph" autocomplete="off">
+              <button class="btn btn-primary" type="submit" data-i18n="todo_add">Қосу</button>
+            </form>
+            <p id="todo-msg" class="form-msg error" role="status" aria-live="polite"></p>
+            <ul id="todo-list" class="todo-list"></ul>
+            <p id="todo-counter" class="todo-footer">Орындалды: 0 / 0</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI КЕСТЕ НӘТИЖЕСІ ===== -->
+    <section class="section-tight" id="plan-result" hidden>
+      <div class="container">
+        <div class="card">
+          <div class="result-head">
+            <h2 class="card-title" data-i18n="res_h">🗓 Апталық кесте</h2>
+            <span id="plan-source" class="source-badge"></span>
+          </div>
+          <div class="result-grid">
+            <div>
+              <h3 class="list-title" data-i18n="res_prio">Басымдықтар</h3>
+              <ol id="priority-list" class="priority-list"></ol>
+            </div>
+            <div>
+              <h3 class="list-title" data-i18n="res_tips">Кеңестер</h3>
+              <ul id="plan-tips" class="plan-tips"></ul>
+            </div>
+          </div>
+          <div id="week-grid" class="week-grid"></div>
+          <div class="form-actions">
+            <button type="button" id="plan-to-todo" class="btn btn-outline" data-i18n="res_todo">✅ Бүгінгі тапсырмаларды to-do тізіміне қосу</button>
+            <button type="button" id="plan-ics" class="btn btn-outline" title="Google Calendar, Outlook немесе телефон күнтізбесіне импорттау" data-i18n-attr="title:res_ics_t" data-i18n="res_ics">📅 Күнтізбеге (.ics)</button>
+            <button type="button" id="plan-print" class="btn btn-outline" data-i18n="res_print">🖨 Басып шығару / PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ФОКУС РЕЖИМІ: толық экранды таймер + фондық дыбыс ===== -->
+  <div id="focus-mode" class="focus-mode" hidden role="dialog" aria-modal="true" aria-label="Фокус режимі" data-i18n-attr="aria-label:fm_title">
+    <button id="fm-close" class="fm-close" type="button" aria-label="Шығу (Esc)" title="Шығу (Esc)" data-i18n-attr="aria-label:fm_exit,title:fm_exit">✕<span class="fm-close-text" data-i18n="fm_exit_short">Шығу</span></button>
+    <div class="fm-center">
+      <div id="fm-mode" class="fm-mode"></div>
+      <div id="fm-time" class="fm-time" role="timer">25:00</div>
+      <div class="fm-bar"><span id="fm-bar"></span></div>
+      <div id="fm-task" class="fm-task"></div>
+      <p id="fm-tip" class="fm-tip" hidden></p>
+      <div class="fm-controls">
+        <button id="fm-toggle" class="btn btn-primary" type="button">▶</button>
+        <button id="fm-reset" class="btn fm-ghost" type="button" data-i18n="pomo_reset">↺ Қайта бастау</button>
+      </div>
+      <p id="fm-count" class="fm-count"></p>
+    </div>
+    <div class="fm-sounds">
+      <span class="fm-sounds-label" data-i18n="fm_sound">Фондық дыбыс</span>
+      <div class="fm-sound-btns" id="fm-sound" role="radiogroup" aria-label="Фондық дыбыс" data-i18n-attr="aria-label:fm_sound">
+        <button type="button" role="radio" data-sound="off" data-i18n="snd_off">🔇 Тыныштық</button>
+        <button type="button" role="radio" data-sound="rain" data-i18n="snd_rain">🌧 Жаңбыр</button>
+        <button type="button" role="radio" data-sound="storm" data-i18n="snd_storm">⛈ Найзағай</button>
+        <button type="button" role="radio" data-sound="ocean" data-i18n="snd_ocean">🌊 Мұхит</button>
+        <button type="button" role="radio" data-sound="forest" data-i18n="snd_forest">🌲 Орман</button>
+        <button type="button" role="radio" data-sound="fire" data-i18n="snd_fire">🔥 Алау</button>
+        <button type="button" role="radio" data-sound="wind" data-i18n="snd_wind">💨 Жел</button>
+        <button type="button" role="radio" data-sound="white" data-i18n="snd_white">〰️ Ақ шу</button>
+        <button type="button" role="radio" data-sound="brown" data-i18n="snd_brown">🟤 Қоңыр шу</button>
+      </div>
+      <input id="fm-vol" class="fm-vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Дыбыс деңгейі" data-i18n-attr="aria-label:mp_vol">
+    </div>
+    <p class="fm-hint fm-hint-keys" data-i18n="fm_hint">Бос орын — старт/пауза · Esc — шығу</p>
+    <p class="fm-hint fm-hint-touch" data-i18n="fm_hint_touch">Шығу үшін жоғарыдағы «✕ Шығу» батырмасын немесе телефонның «Артқа» батырмасын бас</p>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></div>
+        <p data-i18n="footer_tagline">Студенттердің уақытын басқару және оқу өнімділігін арттыру веб-сервисі.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_authors">Авторлар</h4>
+        <p data-i18n="footer_names">Акбарова Алинур<br>Тұрмахан Балым</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_edu_h">Оқу орны</h4>
+        <p data-i18n="footer_edu">Пән: АКТ (ICT)<br>Нархоз университеті<br>Цифрлық технологиялар мектебі<br>Білім беру бағдарламасы: Менеджмент</p>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer_copy">© 2026 StudyFlow AI. Барлық құқықтар қорғалған.</div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

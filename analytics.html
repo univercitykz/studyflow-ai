@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_analytics">StudyFlow AI — Менің талдауым</title>
+  <meta name="description" data-i18n-attr="content:desc_analytics" content="Жеке талдау: өз күніңді енгізіп, StudyFlow жоспарымен 4 аптадан кейінгі болжамды балың мен GPA-ңды көр.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Тақырыпты (күндізгі/түнгі) бет салынбай тұрып қоямыз — жыпылықтамау үшін -->
+  <script>try{var th=localStorage.getItem("sf_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=th;}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="analytics">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></a>
+      <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" data-i18n-attr="aria-label:nav_open" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Негізгі навигация" data-i18n-attr="aria-label:nav_aria">
+        <a href="index.html" data-i18n="nav_home">Басты бет</a>
+        <a href="planner.html" data-i18n="nav_planner">Планер</a>
+        <a href="analytics.html" class="active" aria-current="page" data-i18n="nav_analytics">Талдау</a>
+        <a href="assistant.html" data-i18n="nav_assistant">AI-кеңесші</a>
+        <a href="about.html" data-i18n="nav_about">Біз туралы</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Тіл · Язык · Language">
+        <button type="button" data-lang="kk" lang="kk" title="Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" title="English">ENG</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Түнгі режим" title="Түнгі режим" data-i18n-attr="aria-label:theme_dark,title:theme_dark">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-i18n="an_h1">Менің <span class="grad-text">талдауым</span></h1>
+        <p data-i18n="an_lead">Өз күніңді енгіз де, StudyFlow жоспарымен 4 аптадан кейін емтихан балың мен GPA-ң қалай өзгеретінін көр. Болжам 1000 студенттің деректерінде оқытылған модельге негізделген, ал күнделік белгілерің нақты прогресті көрсетеді.</p>
+        <nav class="jump-nav" aria-label="Бет бөлімдері" data-i18n-attr="aria-label:an_jump">
+          <a href="#my-day" data-i18n="an_j1"><b>1</b> Менің күнім</a>
+          <a href="#forecast" data-i18n="an_j2"><b>2</b> Болжам</a>
+          <a href="#goal" data-i18n="an_jgoal">🎯 Мақсатты GPA</a>
+          <a href="#checkin" data-i18n="an_j3"><b>3</b> Күнделік</a>
+          <a href="#plan-table" data-i18n="an_j4"><b>4</b> 28 күндік жоспар</a>
+          <a href="#analysis" data-i18n="an_j5"><b>5</b> Талдау</a>
+          <a href="#research" data-i18n="an_j6"><b>6</b> Зерттеу негізі</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="container">
+
+        <!-- ===== 1. МЕНІҢ КҮНІМ: пайдаланушы өз деректерін енгізеді ===== -->
+        <div class="step-head" id="my-day">
+          <span class="step-num">1</span>
+          <div data-i18n="an_s1"><h2>Менің қазіргі күнім</h2><p>Әдеттегі бір күніңді шынайы енгіз. Деректер тек сенің браузеріңде сақталады.</p></div>
+        </div>
+        <div class="card my-day-card">
+          <div class="my-day-grid">
+            <div id="profile-inputs" class="predict-inputs"></div>
+            <div class="plan-setup">
+              <div class="field">
+                <label for="my-gpa" data-i18n="an_gpa">Қазіргі GPA-ң <span class="muted">(міндетті емес)</span></label>
+                <select id="my-gpa">
+                  <option value="" data-i18n="an_gpa_none">Білмеймін / көрсетпеймін</option>
+                  <option value="97">4,0 (A)</option><option value="92">3,67 (A−)</option>
+                  <option value="87">3,33 (B+)</option><option value="82">3,0 (B)</option>
+                  <option value="77">2,67 (B−)</option><option value="72">2,33 (C+)</option>
+                  <option value="67">2,0 (C)</option><option value="62">1,67 (C−)</option>
+                  <option value="57">1,33 (D+)</option><option value="52">1,0 (D)</option>
+                </select>
+                <small class="muted" data-i18n="an_gpa_hint">Көрсетсең, болжам саған бейімделеді.</small>
+              </div>
+              <div class="field">
+                <span class="field-label" data-i18n="an_pace">Жоспар қарқыны</span>
+                <div class="seg" role="radiogroup" aria-label="Жоспар қарқыны" data-i18n-attr="aria-label:an_pace" id="pace">
+                  <button type="button" role="radio" data-pace="0" data-i18n="pace0_btn">🌱 Жеңіл</button>
+                  <button type="button" role="radio" data-pace="1" data-i18n="pace1_btn">⚡ Орташа</button>
+                  <button type="button" role="radio" data-pace="2" data-i18n="pace2_btn">🔥 Белсенді</button>
+                  <button type="button" role="radio" data-pace="3" data-i18n="pace3_btn" title="Төмендегі «Мақсатты GPA» бөлімінде мақсат таңда" data-i18n-attr="title:pace3_t">🎯 Мақсат бойынша</button>
+                </div>
+              </div>
+              <div class="plan-box">
+                <h3 class="list-title" data-i18n="an_plan_for">StudyFlow жоспары саған:</h3>
+                <ul id="plan-steps" class="plan-tips"></ul>
+              </div>
+              <div class="start-row">
+                <button id="plan-start" class="btn btn-primary" type="button">🚀 Жоспарды бастау</button>
+                <span id="plan-status" class="muted small"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== 2. БОЛЖАМ: қазір және 4 аптадан кейін ===== -->
+        <div class="step-head" id="forecast">
+          <span class="step-num">2</span>
+          <div data-i18n="an_s2"><h2>Болжам: қазір және 4 аптадан кейін</h2><p>Жоспарды орындасаң, модель бойынша нәтижең осылай өзгереді.</p></div>
+        </div>
+        <div class="result-cards">
+          <div class="card rc">
+            <span class="rc-label" data-i18n="rc_now">Қазір</span>
+            <span class="rc-num" id="r-now">—</span>
+            <span class="rc-sub" id="r-now-gpa"></span>
+          </div>
+          <div class="card rc rc-good">
+            <span class="rc-label" data-i18n="rc_after">4 аптадан кейін</span>
+            <span class="rc-num" id="r-after">—</span>
+            <span class="rc-sub" id="r-after-gpa"></span>
+          </div>
+          <div class="card rc">
+            <span class="rc-label" data-i18n="rc_delta">Өсім</span>
+            <span class="rc-num" id="r-delta">—</span>
+            <span class="rc-sub" data-i18n="rc_delta_sub">балл (100-ден)</span>
+          </div>
+          <div class="card rc">
+            <span class="rc-label" data-i18n="rc_rank">1000 студент арасында</span>
+            <span class="rc-num" id="r-rank">—</span>
+            <span class="rc-sub" id="r-rank-sub"></span>
+          </div>
+        </div>
+
+        <!-- ===== МАҚСАТТЫ GPA: қалаған бағаға жету үшін не өзгерту керек (кері болжам) ===== -->
+        <div class="card goal-card" id="goal">
+          <div class="goal-head">
+            <div>
+              <h3 class="card-title" data-i18n="goal_h">🎯 Қалаған GPA-ға жету үшін не керек?</h3>
+              <p class="muted small" data-i18n="goal_sub">Мақсатыңды таңда — модель ең аз өзгерістермен оған жетудің жолын есептейді.</p>
+            </div>
+            <div class="field goal-select">
+              <label for="goal-gpa" data-i18n="goal_label">Менің мақсатым</label>
+              <select id="goal-gpa"></select>
+            </div>
+          </div>
+          <div id="goal-out" class="goal-out" aria-live="polite"></div>
+        </div>
+
+        <div class="grid-2 charts">
+          <div class="card">
+            <h3 class="card-title" data-i18n="ch_day_h">🕐 Менің тәулігім: қазір және жоспармен</h3>
+            <div class="chart-box chart-box-sm"><canvas id="chart-day" aria-label="Тәулік бөлінісі: қазір және жоспармен" data-i18n-attr="aria-label:ch_day_aria"></canvas></div>
+            <p class="chart-takeaway" id="tk-day"></p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" data-i18n="ch_trend_h">📈 Балл қалай өседі: жоспар және нақты</h3>
+            <div class="chart-box chart-box-sm"><canvas id="chart-trend" aria-label="Күн бойынша болжамды балл" data-i18n-attr="aria-label:ch_trend_aria"></canvas></div>
+            <p class="chart-takeaway" id="tk-trend"></p>
+          </div>
+        </div>
+        <div class="grid-2 charts">
+          <div class="card">
+            <h3 class="card-title" data-i18n="ch_gain_h">🧩 Өсім неден құралады?</h3>
+            <div class="chart-box chart-box-sm"><canvas id="chart-gain" aria-label="Әр өзгерістің балға үлесі" data-i18n-attr="aria-label:ch_gain_aria"></canvas></div>
+            <p class="chart-takeaway" id="tk-gain"></p>
+          </div>
+          <div class="card">
+            <h3 class="card-title" data-i18n="ch_rank_h">👥 1000 студент арасындағы орным</h3>
+            <div class="chart-box chart-box-sm"><canvas id="chart-rank" aria-label="Балл бойынша студенттердің таралуы" data-i18n-attr="aria-label:ch_rank_aria"></canvas></div>
+            <p class="chart-takeaway" id="tk-rank"></p>
+          </div>
+        </div>
+
+        <!-- ===== 3. КҮНДЕЛІК: күн сайынғы нақты белгі ===== -->
+        <div class="step-head" id="checkin">
+          <span class="step-num">3</span>
+          <div data-i18n="an_s3"><h2>Күнделік: бүгінгі белгі</h2><p>Күніне 1 минут: бүгін қанша оқыдың, ұйықтадың, экранда болдың. Оқу уақыты Pomodoro сессияларынан автоматты толады.</p></div>
+        </div>
+        <div class="card checkin-card">
+          <form id="checkin-form" class="checkin-grid" novalidate>
+            <div class="field">
+              <label for="ci-date" data-i18n="ci_date">Күні</label>
+              <input id="ci-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="ci-study" data-i18n="ci_study">Оқу, сағ</label>
+              <input id="ci-study" type="number" min="0" max="16" step="0.5" required>
+              <small id="ci-pomo" class="muted"></small>
+            </div>
+            <div class="field">
+              <label for="ci-sleep" data-i18n="ci_sleep">Ұйқы, сағ</label>
+              <input id="ci-sleep" type="number" min="0" max="16" step="0.5" required>
+            </div>
+            <div class="field">
+              <label for="ci-screen" data-i18n="ci_screen">Экран (желі + сериал), сағ</label>
+              <input id="ci-screen" type="number" min="0" max="16" step="0.5" required>
+            </div>
+            <div class="field field-btn">
+              <button class="btn btn-primary" type="submit" data-i18n="ci_save">💾 Белгіні сақтау</button>
+            </div>
+          </form>
+          <p id="ci-msg" class="form-msg" role="status" aria-live="polite"></p>
+          <div class="streak-row">
+            <span class="streak" id="ci-streak">🔥 0 күн қатарынан</span>
+            <span class="muted small" id="ci-total"></span>
+            <button id="ci-demo" class="btn btn-outline btn-sm" type="button" title="Қорғауда көрсету үшін: соңғы күндерге мысал белгілер қосады" data-i18n-attr="title:ci_demo_t" data-i18n="ci_demo">🧪 Мысал белгілер қосу</button>
+            <button id="ci-clear" class="btn btn-outline btn-sm" type="button" data-i18n="ci_clear">Белгілерді тазалау</button>
+          </div>
+        </div>
+
+        <!-- ===== 4. 28 КҮНДІК ЖОСПАР-БОЛЖАМ: динамикалық кесте ===== -->
+        <div class="step-head" id="plan-table">
+          <span class="step-num">4</span>
+          <div data-i18n="an_s4"><h2>28 күндік жоспар және болжам кестесі</h2><p>Әр күнге — оқу, ұйқы, экран жоспары, Pomodoro саны, болжамды балл және орындалу күйі. Сұрыптау үшін баған атауын бас.</p></div>
+        </div>
+        <div class="card">
+          <div class="toolbar">
+            <div class="field">
+              <label for="search" data-i18n="tb_search">Іздеу (күн, ай немесе күй)</label>
+              <input id="search" type="search" placeholder="Мысалы: Сб, 12.12, орындалды" data-i18n-attr="placeholder:tb_search_ph" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="filter-week" data-i18n="tb_week">Апта</label>
+              <select id="filter-week">
+                <option value="all" data-i18n="tb_all">Барлығы</option>
+                <option value="1" data-i18n="tb_w1">1-апта</option><option value="2" data-i18n="tb_w2">2-апта</option>
+                <option value="3" data-i18n="tb_w3">3-апта</option><option value="4" data-i18n="tb_w4">4-апта</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-status" data-i18n="tb_status">Күйі</label>
+              <select id="filter-status">
+                <option value="all" data-i18n="tb_all">Барлығы</option>
+                <option value="done" data-i18n="st_done">✅ Орындалды</option>
+                <option value="partial" data-i18n="st_partial">🟡 Жартылай</option>
+                <option value="missed" data-i18n="st_missed">⚪ Белгі жоқ</option>
+                <option value="plan" data-i18n="st_plan">🗓 Алда</option>
+              </select>
+            </div>
+            <div class="field field-btn">
+              <button id="filter-reset" class="btn btn-outline" type="button" data-i18n="tb_reset">Сүзгіні тазалау</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="n"><span data-i18n="th_n">Күн</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none"><button class="th-btn" type="button" data-key="date"><span data-i18n="th_date">Күні</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="week"><span data-i18n="tb_week">Апта</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="study" title="Жоспардағы оқу уақыты" data-i18n-attr="title:th_study_t"><span data-i18n="ci_study">Оқу, сағ</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="pomo" title="25 минуттық Pomodoro сессиялары" data-i18n-attr="title:th_pomo_t">Pomodoro <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="sleep"><span data-i18n="ci_sleep">Ұйқы, сағ</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="screen"><span data-i18n="th_screen">Экран, сағ</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="actual" title="Күнделіктегі нақты оқу уақыты" data-i18n-attr="title:th_actual_t"><span data-i18n="th_actual">Нақты оқу</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none" class="num-cell"><button class="th-btn" type="button" data-key="score"><span data-i18n="th_score">Болжам, балл</span> <span class="arrow">↕</span></button></th>
+                  <th aria-sort="none"><button class="th-btn" type="button" data-key="statusOrder"><span data-i18n="tb_status">Күйі</span> <span class="arrow">↕</span></button></th>
+                </tr>
+              </thead>
+              <tbody id="data-body"></tbody>
+              <tfoot id="data-foot"></tfoot>
+            </table>
+          </div>
+          <p id="row-count" class="table-note"></p>
+        </div>
+
+        <!-- ===== 5. ЖЕКЕ ТАЛДАУ МӘТІНІ (сандар пайдаланушы деректерінен құрылады) ===== -->
+        <div class="step-head" id="analysis">
+          <span class="step-num">5</span>
+          <div data-i18n="an_s5"><h2>Менің талдауым</h2><p>Мәтін сенің деректеріңнен автоматты құрылады және әр өзгерісте жаңарады.</p></div>
+        </div>
+        <article class="card analysis-text">
+          <div id="my-analysis"></div>
+          <div class="ai-row">
+            <button id="pred-ai" class="btn btn-primary" type="button" data-i18n="an_ai_btn">🤖 AI-дан жеке кеңес алу</button>
+          </div>
+          <div id="pred-ai-out" class="ai-out" role="status" aria-live="polite" hidden></div>
+          <p class="note" data-i18n="an_note">Ескерту: болжам — жоспар орындалған жағдайдағы статистикалық баға, кепілдік емес. Модель Kaggle платформасындағы оқу мақсатында жарияланған модельденген (simulated) 1000 студент деректерінде оқытылған; корреляция себеп-салдарды дәлелдемейді.</p>
+        </article>
+
+        <!-- ===== 6. ЗЕРТТЕУ НЕГІЗІ: 1000 студент ===== -->
+        <div class="step-head" id="research">
+          <span class="step-num">6</span>
+          <div data-i18n="an_s6"><h2>Зерттеу негізі: 1000 студент</h2><p>Болжам моделі осы деректерден оқытылды. Негізгі заңдылықтар:</p></div>
+        </div>
+        <div class="findings">
+          <article class="card finding">
+            <span class="finding-icon">📚</span>
+            <p class="finding-big">+<span data-stat="effStudy"></span> <small data-i18n="pts">балл</small></p>
+            <h3 data-i18n="fd1_h">+1 сағат оқу</h3>
+            <p data-i18n="fd1_p">Басқа әдеттер өзгермесе, күніне 1 сағат артық оқу балды осыншаға көтереді. 1 сағаттан аз оқитындардың орташа балы — <b data-stat="scoreBin0"></b>, 6+ сағат оқитындарда — <b data-stat="scoreBin6"></b>.</p>
+          </article>
+          <article class="card finding finding-bad">
+            <span class="finding-icon">📱</span>
+            <p class="finding-big">−<span data-stat="effSocial"></span> <small data-i18n="pts">балл</small></p>
+            <h3 data-i18n="fd2_h">+1 сағат әлеуметтік желі</h3>
+            <p data-i18n="fd2_p">Сериалдың әр сағаты — −<b data-stat="effNetflix"></b> балл. Күніне 5+ сағат экранда отыратындардың орташа балы — <b data-stat="scoreScreenHigh"></b>, 3 сағаттан аз — <b data-stat="scoreScreenLow"></b>.</p>
+          </article>
+          <article class="card finding finding-top">
+            <span class="finding-icon">🎯</span>
+            <p class="finding-big">±<span data-stat="mae"></span> <small data-i18n="pts">балл</small></p>
+            <h3 data-i18n="fd3_h">Модель дәлдігі</h3>
+            <p data-i18n="fd3_p">Модель 800 студентте оқытылып, ол көрмеген 200 студентте тексерілді: орташа қате ±<b data-stat="mae"></b> балл, R² = <b data-stat="r2"></b> (балдың өзгеруінің <b data-stat="r2pct"></b>%-ын түсіндіреді).</p>
+          </article>
+        </div>
+
+        <div class="card source-card">
+          <h3 class="card-title" data-i18n="src_h">🗂 Деректер қайдан алынды?</h3>
+          <p data-i18n="src_p"><b>Көзі:</b> «Student Habits vs Academic Performance» ашық деректер жиыны (<a href="https://www.kaggle.com/datasets/jayaantanaath/student-habits-vs-academic-performance" target="_blank" rel="noopener">Kaggle</a>) — 1000 студенттің оқу, ұйқы, экран уақыты, сабаққа қатысуы және емтихан балы. Орташа студент күніне <b data-stat="avgStudy"></b> сағ оқиды, <b data-stat="avgSleep"></b> сағ ұйықтайды, экранға <b data-stat="avgScreen"></b> сағ жұмсайды; орташа балы <b data-stat="avgScore"></b>.</p>
+          <details>
+            <summary data-i18n="src_sum">Деректер қалай өңделді және модель қалай жұмыс істейді</summary>
+            <ol class="steps-list">
+              <li data-i18n="src_1"><b>Тексеру:</b> <span data-stat="rowsRaw"></span> жол, қайталанатын ID — <span data-stat="dupes"></span>; бос мәндер тек талдауға қажетсіз бағанда (ата-ананың білімі, <span data-stat="missing"></span> жол).</li>
+              <li data-i18n="src_2"><b>Тазалау:</b> мәндердің аралығы тексерілді (сағаттар 0–24, пайыз пен балл 0–100), тәуліктік сағаттар қосындысы 24-тен аспайды.</li>
+              <li data-i18n="src_3"><b>Жаңа көрсеткіштер:</b> экран уақыты = әлеуметтік желі + Netflix; емтихан балы ҚР кредиттік оқу технологиясының шкаласы бойынша GPA-ға (0–4,0) ауыстырылды.</li>
+              <li data-i18n="src_4"><b>Экспорт:</b> Python (pandas) скрипті деректерді <code>data.js</code> файлына және <a href="students_processed.csv" download>students_processed.csv</a> кестесіне сақтайды.</li>
+              <li data-i18n="src_5"><b>Модель:</b> браузер жеті фактор (оқу, ұйқы, әлеуметтік желі, сериал, сабаққа қатысу, спорт, көңіл-күй) бойынша көп факторлы сызықтық регрессияны ең кіші квадраттар әдісімен оқытады.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></div>
+        <p data-i18n="footer_tagline">Студенттердің уақытын басқару және оқу өнімділігін арттыру веб-сервисі.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_authors">Авторлар</h4>
+        <p data-i18n="footer_names">Акбарова Алинур<br>Тұрмахан Балым</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_edu_h">Оқу орны</h4>
+        <p data-i18n="footer_edu">Пән: АКТ (ICT)<br>Нархоз университеті<br>Цифрлық технологиялар мектебі<br>Білім беру бағдарламасы: Менеджмент</p>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer_copy">© 2026 StudyFlow AI. Барлық құқықтар қорғалған.</div>
+  </footer>
+
+  <!-- Chart.js кітапханасы (жергілікті көшірме — интернетсіз де жұмыс істейді) -->
+  <script src="chart.umd.min.js"></script>
+  <script src="data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

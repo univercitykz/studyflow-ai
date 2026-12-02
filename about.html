@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="title_about">StudyFlow AI — Біз туралы</title>
+  <meta name="description" data-i18n-attr="content:desc_about" content="StudyFlow AI жобасының мақсаты, технологиялары және авторлары.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏱️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Тақырыпты (күндізгі/түнгі) бет салынбай тұрып қоямыз — жыпылықтамау үшін -->
+  <script>try{var th=localStorage.getItem("sf_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=th;}catch(e){}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="index.html" class="logo"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></a>
+      <button class="nav-toggle" type="button" aria-label="Мәзірді ашу" data-i18n-attr="aria-label:nav_open" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Негізгі навигация" data-i18n-attr="aria-label:nav_aria">
+        <a href="index.html" data-i18n="nav_home">Басты бет</a>
+        <a href="planner.html" data-i18n="nav_planner">Планер</a>
+        <a href="analytics.html" data-i18n="nav_analytics">Талдау</a>
+        <a href="assistant.html" data-i18n="nav_assistant">AI-кеңесші</a>
+        <a href="about.html" class="active" aria-current="page" data-i18n="nav_about">Біз туралы</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Тіл · Язык · Language">
+        <button type="button" data-lang="kk" lang="kk" title="Қазақша">ҚАЗ</button>
+        <button type="button" data-lang="ru" lang="ru" title="Русский">РУС</button>
+        <button type="button" data-lang="en" lang="en" title="English">ENG</button>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Түнгі режим" title="Түнгі режим" data-i18n-attr="aria-label:theme_dark,title:theme_dark">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <h1 data-i18n="ab_h1">Біз <span class="grad-text">туралы</span></h1>
+        <p data-i18n="ab_lead">StudyFlow AI — АКТ (ICT) пәні бойынша орындалған оқу жобасы.</p>
+      </div>
+    </section>
+
+    <!-- ===== ЖОБА МАҚСАТЫ ===== -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="card about-goal">
+          <h2 class="card-title" data-i18n="ab_goal_h">🎯 Жоба мақсаты</h2>
+          <p data-i18n="ab_goal">Жобаның мақсаты — студенттерге уақытты тиімді жоспарлауға, оқу мен демалыс арасындағы теңгерімді сақтауға және жасанды интеллект құралдарын күнделікті оқуда пайдалануға көмектесетін қолжетімді веб-сервис жасау.</p>
+          <ul class="check-list">
+            <li data-i18n="ab_g1">Дедлайн мен қиындық деңгейіне негізделген апталық кестені AI-агент арқылы құру</li>
+            <li data-i18n="ab_g2">Студенттің өз деректері бойынша жеке болжам және 28 күндік прогресті бақылау</li>
+            <li data-i18n="ab_g3">Уақыт басқару бойынша қазақ тіліндегі AI-кеңесші ұсыну</li>
+            <li data-i18n="ab_g4">Pomodoro әдісі мен to-do тізімі арқылы күнделікті фокус әдеттерін қалыптастыру</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ТЕХНОЛОГИЯЛАР МЕН AI-ҚҰРАЛДАР ===== -->
+    <section class="section-tight">
+      <div class="container grid-2">
+        <div class="card">
+          <h2 class="card-title" data-i18n="ab_tech_h">🛠 Пайдаланылған технологиялар</h2>
+          <ul class="tech-list">
+            <li><span>🧱</span><div data-i18n="ab_t1"><b>HTML5</b> — беттердің семантикалық құрылымы</div></li>
+            <li><span>🎨</span><div data-i18n="ab_t2"><b>CSS3</b> — Flexbox, Grid, градиент, анимация, responsive дизайн</div></li>
+            <li><span>⚙️</span><div data-i18n="ab_t3"><b>JavaScript (ES6+)</b> — фреймворксыз интерактивтілік</div></li>
+            <li><span>📊</span><div data-i18n="ab_t4"><b>Chart.js</b> — кестеден автоматты құрылатын графиктер</div></li>
+            <li><span>🔤</span><div data-i18n="ab_t5"><b>Google Fonts (Inter)</b> — бірыңғай қаріп</div></li>
+            <li><span>💾</span><div data-i18n="ab_t6"><b>LocalStorage</b> — тапсырмалар мен баптауларды браузерде сақтау</div></li>
+            <li><span>🔌</span><div data-i18n="ab_t7"><b>Fetch API</b> — AI сервисіне сұраныс жіберу</div></li>
+            <li><span>🐍</span><div data-i18n="ab_t8"><b>Python (pandas)</b> — Kaggle деректерін тазалау, өңдеу және сайтқа экспорттау</div></li>
+            <li><span>🌐</span><div data-i18n="ab_t9"><b>i18n</b> — сайттың үш тілдегі нұсқасы (қазақша, орысша, ағылшынша), бір батырмамен ауысады</div></li>
+            <li><span>🎧</span><div data-i18n="ab_t10"><b>Табиғат дыбыстары</b> — нақты жазбалар: жаңбыр мен орман (pdsounds.org, қоғамдық игілік), алау («Bonfire burning», Work With Sounds / Werstas, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) — Wikimedia Commons</div></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="card-title" data-i18n="ab_ai_h">🤖 Пайдаланылған AI-құралдар</h2>
+          <ul class="tech-list">
+            <li><span>💬</span><div data-i18n="ab_a1"><b>Google Gemini API / Claude API</b> — AI-кеңесші (чат-бот) мен апталық кесте құратын AI-агент</div></li>
+            <li><span>🖼</span><div data-i18n="ab_a2"><b>Claude (Anthropic)</b> — галереядағы иллюстрациялар (векторлық SVG графика ретінде генерацияланған)</div></li>
+            <li><span>🎵</span><div data-i18n="ab_a3"><b>Claude (Anthropic)</b> — фондық фокус музыкасы (Python арқылы алгоритмдік синтез)</div></li>
+            <li><span>🎬</span><div data-i18n="ab_a4"><b>Claude (Anthropic)</b> — AI-аватар бейнесі (кейіпкер анимациясы + FFmpeg)</div></li>
+            <li><span>🧑‍💻</span><div data-i18n="ab_a5"><b>Claude (Anthropic)</b> — сайт кодын әзірлеу және тестілеу</div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== АВТОРЛАР ===== -->
+    <section class="section-tight">
+      <div class="container">
+        <h2 class="section-title" data-i18n="footer_authors">Авторлар</h2>
+        <p class="section-sub" data-i18n="ab_team">Жобаны әзірлеген команда.</p>
+        <div class="grid-3">
+          <article class="card card-hover author-card">
+            <div class="author-photo"><span class="initials" data-i18n="ab_i1">АА</span></div>
+            <h3 data-i18n="ab_n1">Акбарова Алинур</h3>
+            <p class="author-role" data-i18n="ab_r1">Front-end әзірлеуші, UI-дизайн</p>
+            <p class="muted small" data-i18n="ab_d1">Беттердің құрылымы мен дизайны, Планер және AI-кеңесші модульдері.</p>
+          </article>
+          <article class="card card-hover author-card">
+            <div class="author-photo"><span class="initials" data-i18n="ab_i2">ТБ</span></div>
+            <h3 data-i18n="ab_n2">Тұрмахан Балым</h3>
+            <p class="author-role" data-i18n="ab_r2">Деректер талдауы, контент</p>
+            <p class="muted small" data-i18n="ab_d2">«Менің талдауым» беті, 1000 студент деректері мен болжам моделі, AI иллюстрациялар мен бейне.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== БАЙЛАНЫС ФОРМАСЫ ===== -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="card contact-card">
+          <h2 class="card-title" data-i18n="ab_contact_h">✉️ Бізбен байланыс</h2>
+          <form id="contact-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="c-name" data-i18n="c_name">Аты-жөні</label>
+              <input id="c-name" name="name" type="text" maxlength="60" placeholder="Атыңыз" data-i18n-attr="placeholder:c_name_ph" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="c-email">Email</label>
+              <input id="c-email" name="email" type="email" maxlength="80" placeholder="example@mail.kz" autocomplete="email">
+            </div>
+            <div class="field full">
+              <label for="c-message" data-i18n="as_msg">Хабарлама</label>
+              <textarea id="c-message" name="message" maxlength="1000" placeholder="Ұсыныс, сұрақ немесе пікіріңізді жазыңыз..." data-i18n-attr="placeholder:c_msg_ph"></textarea>
+            </div>
+            <div class="form-actions full">
+              <button class="btn btn-primary" type="submit" data-i18n="send">Жіберу</button>
+            </div>
+          </form>
+          <p id="contact-msg" class="form-msg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></div>
+        <p data-i18n="footer_tagline">Студенттердің уақытын басқару және оқу өнімділігін арттыру веб-сервисі.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_authors">Авторлар</h4>
+        <p data-i18n="footer_names">Акбарова Алинур<br>Тұрмахан Балым</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer_edu_h">Оқу орны</h4>
+        <p data-i18n="footer_edu">Пән: АКТ (ICT)<br>Нархоз университеті<br>Цифрлық технологиялар мектебі<br>Білім беру бағдарламасы: Менеджмент</p>
+      </div>
+    </div>
+    <div class="container footer-bottom" data-i18n="footer_copy">© 2026 StudyFlow AI. Барлық құқықтар қорғалған.</div>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
