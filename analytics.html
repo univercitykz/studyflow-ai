@@ -155,17 +155,13 @@
             <p class="chart-takeaway" id="tk-trend"></p>
           </div>
         </div>
-        <div class="grid-2 charts">
-          <div class="card">
-            <h3 class="card-title" data-i18n="ch_gain_h">🧩 Өсім неден құралады?</h3>
-            <div class="chart-box chart-box-sm"><canvas id="chart-gain" aria-label="Әр өзгерістің балға үлесі" data-i18n-attr="aria-label:ch_gain_aria"></canvas></div>
-            <p class="chart-takeaway" id="tk-gain"></p>
-          </div>
+        <div class="charts">
           <div class="card">
             <h3 class="card-title" data-i18n="ch_rank_h">👥 1000 студент арасындағы орным</h3>
             <div class="chart-box chart-box-sm"><canvas id="chart-rank" aria-label="Балл бойынша студенттердің таралуы" data-i18n-attr="aria-label:ch_rank_aria"></canvas></div>
             <p class="chart-takeaway" id="tk-rank"></p>
           </div>
+        </div>
         </div>
 
         <!-- ===== 3. КҮНДЕЛІК: күн сайынғы нақты белгі ===== -->
@@ -326,13 +322,24 @@
         <div class="footer-brand"><span class="logo-mark">SF</span> StudyFlow <b>AI</b></div>
         <p data-i18n="footer_tagline">Студенттердің уақытын басқару және оқу өнімділігін арттыру веб-сервисі.</p>
       </div>
+      <nav aria-label="Беттер" data-i18n-attr="aria-label:footer_pages">
+        <h4 data-i18n="footer_pages">Беттер</h4>
+        <ul class="footer-links">
+          <li><a href="index.html" data-i18n="nav_home">Басты бет</a></li>
+          <li><a href="planner.html" data-i18n="nav_planner">Планер</a></li>
+          <li><a href="analytics.html" data-i18n="nav_analytics" class="active" aria-current="page">Талдау</a></li>
+          <li><a href="assistant.html" data-i18n="nav_assistant">AI-кеңесші</a></li>
+          <li><a href="about.html" data-i18n="nav_about">Біз туралы</a></li>
+        </ul>
+      </nav>
       <div>
-        <h4 data-i18n="footer_authors">Авторлар</h4>
-        <p data-i18n="footer_names">Акбарова Алинур<br>Тұрмахан Балым</p>
-      </div>
-      <div>
-        <h4 data-i18n="footer_edu_h">Оқу орны</h4>
-        <p data-i18n="footer_edu">Пән: АКТ (ICT)<br>Нархоз университеті<br>Цифрлық технологиялар мектебі<br>Білім беру бағдарламасы: Менеджмент</p>
+        <h4 data-i18n="footer_project">Жоба туралы</h4>
+        <ul class="footer-info">
+          <li data-i18n="fi_authors"><b>Авторлар:</b> Акбарова Алинур, Тұрмахан Балым</li>
+          <li data-i18n="fi_subject"><b>Пән:</b> Ақпараттық-коммуникациялық технологиялар (АКТ / ICT)</li>
+          <li data-i18n="fi_place"><b>Оқу орны:</b> Нархоз университеті, Цифрлық технологиялар мектебі</li>
+          <li data-i18n="fi_program"><b>Білім беру бағдарламасы:</b> Менеджмент</li>
+        </ul>
       </div>
     </div>
     <div class="container footer-bottom" data-i18n="footer_copy">© 2026 StudyFlow AI. Барлық құқықтар қорғалған.</div>

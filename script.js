@@ -1238,13 +1238,13 @@ const STUDENTS = (typeof DATASET !== "undefined" ? DATASET : []).map(r => ({
 
 // Модельдің кіріс факторлары (жүгірткілер осы тізімнен құрылады; атауы — i18n.js: feat_<key>)
 const MODEL_FEATURES = [
-  { key: "study", min: 0, max: 10, step: 0.5, def: 2.5 },
-  { key: "sleep", min: 3, max: 11, step: 0.5, def: 6 },
-  { key: "social", min: 0, max: 8, step: 0.5, def: 3 },
-  { key: "netflix", min: 0, max: 6, step: 0.5, def: 2 },
-  { key: "attendance", min: 50, max: 100, step: 1, def: 85 },
-  { key: "exercise", min: 0, max: 7, step: 1, def: 2 },
-  { key: "mental", min: 1, max: 10, step: 1, def: 6 }
+  { key: "study", color: "#6C5CE7", min: 0, max: 10, step: 0.5, def: 2.5 },
+  { key: "sleep", color: "#38BDF8", min: 3, max: 11, step: 0.5, def: 6 },
+  { key: "social", color: "#F472B6", min: 0, max: 8, step: 0.5, def: 3 },
+  { key: "netflix", color: "#EF4444", min: 0, max: 6, step: 0.5, def: 2 },
+  { key: "attendance", color: "#22C55E", min: 50, max: 100, step: 1, def: 85 },
+  { key: "exercise", color: "#14B8A6", min: 0, max: 7, step: 1, def: 2 },
+  { key: "mental", color: "#F59E0B", min: 1, max: 10, step: 1, def: 6 }
 ];
 const featLabel = f => t(`feat_${f.key}`);
 const GPA_SCALE = [[95, 4, "A"], [90, 3.67, "A−"], [85, 3.33, "B+"], [80, 3, "B"], [75, 2.67, "B−"], [70, 2.33, "C+"],
@@ -1423,11 +1423,15 @@ function initAnalytics() {
   // --- 1. Пайдаланушының күнін енгізу (жүгірткілер) ---
   const saved = store.get("sf_profile", {});
   $("#profile-inputs").innerHTML = MODEL_FEATURES.map(f => `
-    <div class="slider-row">
+    <div class="slider-row" style="--c:${f.color}">
       <label for="pf-${f.key}">${featLabel(f)}</label>
       <output id="pf-${f.key}-out"></output>
       <input id="pf-${f.key}" type="range" min="${f.min}" max="${f.max}" step="${f.step}" value="${saved[f.key] ?? f.def}">
     </div>`).join("");
+  // Жүгірткі жолағының боялған бөлігі (әр көрсеткіш өз түсімен)
+  const paintRange = el => el.style.setProperty("--p", `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
+  $$("#profile-inputs input").forEach(paintRange);
+  $("#profile-inputs").addEventListener("input", e => { if (e.target.matches("input")) paintRange(e.target); });
   $("#my-gpa").value = plan.gpa || "";
   const readProfile = () => Object.fromEntries(keys.map(k => [k, Number($(`#pf-${k}`).value)]));
 
@@ -1563,13 +1567,6 @@ function initAnalytics() {
         scales: { y: { suggestedMin: 40, suggestedMax: 100, title: { display: true, text: t("ch_score_axis") }, grid }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } } },
         plugins: { legend: { position: "bottom", labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => c.raw === null ? null : ` ${c.dataset.label}: ${fmt(c.raw)}` } } } }
     });
-    charts.gain = new Chart($("#chart-gain"), {
-      type: "bar",
-      data: { labels: [], datasets: [{ data: [], borderRadius: 6, backgroundColor: [] }] },
-      options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
-        scales: { x: { title: { display: true, text: t("ch_gain_axis") }, grid }, y: { grid: { display: false } } },
-        plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw > 0 ? "+" : ""}${fmt(c.raw)} ${t("pts")}` } } } }
-    });
     const bins = Array.from({ length: 10 }, (_, i) => STUDENTS.filter(s => s.score >= i * 10 && (i === 9 ? s.score <= 100 : s.score < i * 10 + 10)).length);
     charts.rank = new Chart($("#chart-rank"), {
       type: "bar",
@@ -1594,14 +1591,6 @@ function initAnalytics() {
     charts.trend.data.datasets[1].data = rows.map(r => r.actualScore === null ? null : +r.actualScore.toFixed(1));
     charts.trend.update();
     $("#tk-trend").innerHTML = logged.length ? t("tk_trend_logged") : t("tk_trend_none", { a: fmt(now), b: fmt(after) });
-
-    charts.gain.data.labels = gains.map(g => g.text);
-    charts.gain.data.datasets[0].data = gains.map(g => +g.v.toFixed(1));
-    charts.gain.data.datasets[0].backgroundColor = gains.map(g => g.v >= 0 ? "rgba(34,197,94,.8)" : "rgba(244,114,182,.9)");
-    charts.gain.update();
-    $("#tk-gain").innerHTML = gains.length
-      ? t("tk_gain", { g: escapeHTML(gains[0].text), v: fmt(gains[0].v), t: fmt(gains.reduce((s, g) => s + g.v, 0)) })
-      : t("tk_gain_none");
 
     const binOf = s => Math.min(9, Math.floor(s / 10));
     charts.rank.data.datasets[0].backgroundColor = charts.rank.data.labels.map((_, i) =>
